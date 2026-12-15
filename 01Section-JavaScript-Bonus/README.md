@@ -101,3 +101,82 @@ const username = "chinmaydotcom";
 username = "chinmaydotin"; // ❌ TypeError: Assignment to constant variable.
 console.log("Username is:", username);
 ```
+
+---
+
+### 🧮 Operations in JavaScript
+
+#### ➕ Arithmetic & Unary Operators
+
+```javascript
+let score = 100;
+let bonus = 25;
+let totalScore = score + bonus; // 125
+
+let addition = 4 + 5; // 9
+let subtract = 9 - 3; // 6
+let multiplication = 3 * 4; // 12
+let division = 8 / 2; // 4
+let remainder = 9 % 2; // 1 (Modulus)
+let exponent = 2 ** 3; // 8 (Exponentiation)
+
+// Increment & Decrement
+let myScore = 110;
+myScore++; // 111
+
+let credits = 56;
+credits--; // 55
+```
+
+#### ⚖️ Comparison Operators
+
+```javascript
+let num1 = 3;
+let num2 = 3;
+let num3 = 6;
+
+console.log(num1 == num2); // true  (Equal to)
+console.log(num1 != num3); // true  (Not equal to)
+console.log(num1 > num3); // false (Greater than)
+console.log(num1 < num3); // true  (Less than)
+```
+
+#### 🔗 Logical Operators
+
+- `&&` (**AND**) – Returns `true` only if **both** operands are true.
+- `||` (**OR**) – Returns `true` if **at least one** operand is true.
+- `!` (**NOT**) – Reverses/negates the boolean value.
+
+```javascript
+let isLoggedIn = true;
+let isPaid = true;
+console.log(isLoggedIn && isPaid); // true
+
+let isEmailUser = true;
+let isGoogleUser = false;
+console.log(isEmailUser || isGoogleUser); // true
+```
+
+#### 📝 Assignment Operators
+
+```javascript
+let score = 10 + 11; // 21
+
+let num1 = 10;
+// num1 = num1 + 5;
+num1 += 5; // Shorthand addition assignment (15)
+
+console.log(num1); // Output: 15
+```
+
+#### 🎯 Operator Precedence
+
+Parentheses `()` carry the highest precedence, ensuring inner expressions evaluate first before outer operations.
+
+```javascript
+let score = 2 * (3 + 2) - 1;
+// Step 1: (3 + 2) = 5
+// Step 2: (2 * 5) = 10
+// Step 3: 10 - 1  = 9
+console.log(score); // Output: 9
+```
