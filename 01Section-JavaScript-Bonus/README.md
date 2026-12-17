@@ -462,5 +462,101 @@ let isLondonInList = cityBucketList.includes("London");
 console.log(isLondonInList); // true
 ```
 
-#### Introduction to loops in Javascript
+---
 
+### 🔁 Introduction to Loops in JavaScript
+
+#### 1️⃣ Sum of Numbers from 1 to 5 (`while` loop)
+
+> Write a `while` loop that calculates the sum of all numbers from `1` to `5` and stores the result in `sum`.
+
+```javascript
+let sum = 0;
+let i = 1;
+
+while (i <= 5) {
+  // sum = sum + i;
+  sum += i;
+  i++;
+}
+console.log(sum); // 15
+```
+
+#### 2️⃣ Countdown from 5 to 1 (`while` loop)
+
+> Write a `while` loop that counts down from `5` to `1` and stores the numbers in an array named `countdown`.
+
+```javascript
+let countdown = [];
+let j = 5;
+
+while (j > 0) {
+  countdown.push(j);
+  j--;
+}
+console.log(countdown); // [5, 4, 3, 2, 1]
+```
+
+#### 3️⃣ Collect Favorite Tea Types Until `"stop"` (`do-while` loop)
+
+> Write a `do-while` loop that prompts a user to enter their favorite tea type until they enter `"stop"`. Store each tea type in `teaCollection`. _(Best run in a browser environment where `prompt()` is available.)_
+
+```javascript
+let teaCollection = [];
+let tea;
+
+do {
+  tea = prompt("Enter your favorite tea type (or type 'stop' to finish):");
+
+  if (tea !== "stop") {
+    teaCollection.push(tea);
+  }
+} while (tea !== "stop");
+```
+
+#### 4️⃣ Sum Numbers from 1 to 3 (`do-while` loop)
+
+> Demonstrates a `do-while` loop executing the body at least once before evaluating the condition.
+
+```javascript
+let total = 0;
+let k = 1;
+
+do {
+  total += k;
+  k++;
+} while (k <= 3);
+
+console.log(total); // 6
+```
+
+#### 5️⃣ Multiply Array Elements by 2 (`for` loop)
+
+> Write a `for` loop that multiplies each element in `[2, 4, 6]` by `2` and stores the results in `multipliedNumbers`.
+
+```javascript
+let multipliedNumbers = [];
+let numbers = [2, 4, 6];
+
+for (let l = 0; l < numbers.length; l++) {
+  // let takeNumber = numbers[l] * 2;
+  // multipliedNumbers.push(takeNumber);
+  multipliedNumbers.push(numbers[l] * 2);
+}
+console.log(multipliedNumbers); // [4, 8, 12]
+```
+
+#### 6️⃣ Copy Cities into a New Array (`for` loop)
+
+> Write a `for` loop that lists all the cities in `["Paris", "New York", "Tokyo", "London"]` and stores each city in `cityList`.
+
+```javascript
+let cities = ["Paris", "New York", "Tokyo", "London"];
+let cityList = [];
+
+for (let c = 0; c < cities.length; c++) {
+  const myCity = cities[c];
+  cityList.push(myCity);
+}
+console.log(cityList); // ["Paris", "New York", "Tokyo", "London"]
+```
