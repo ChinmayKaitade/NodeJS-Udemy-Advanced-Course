@@ -346,3 +346,118 @@ if (items.length == 0) {
   console.log("Array is not empty"); // ✅ Executed
 }
 ```
+
+---
+
+### 🔟 Ten Challenges on Arrays & Methods in JavaScript
+
+#### 1️⃣ Access the First Element
+
+> Declare an array `teaFlavors` containing `"green tea"`, `"black tea"`, and `"oolong tea"`. Access the first element and store it in `firstTea`.
+
+```javascript
+let teaFlavors = ["green tea", "black tea", "oolong tea"];
+const firstTea = teaFlavors[0];
+console.log(firstTea); // "green tea"
+```
+
+#### 2️⃣ Access the Third Element
+
+> Declare an array `cities` containing `"London"`, `"Tokyo"`, `"Paris"`, and `"New York"`. Access the third element and store it in `favoriteCity`.
+
+```javascript
+let cities = ["London", "Tokyo", "Paris", "New York"];
+const favoriteCity = cities[2];
+console.log(favoriteCity); // "Paris"
+```
+
+#### 3️⃣ Modify an Element
+
+> Change the second element of `teaTypes` (`["herbal tea", "white tea", "masala chai"]`) to `"jasmine tea"`.
+
+```javascript
+let teaTypes = ["herbal tea", "white tea", "masala chai"];
+teaTypes[1] = "jasmine tea";
+console.log(teaTypes); // ["herbal tea", "jasmine tea", "masala chai"]
+```
+
+#### 4️⃣ Add Element to End (`push`)
+
+> Declare `citiesVisited` with `["Mumbai", "Sydney"]` and add `"Berlin"` using `.push()`.
+
+```javascript
+let citiesVisited = ["Mumbai", "Sydney"];
+citiesVisited.push("Berlin");
+console.log(citiesVisited); // ["Mumbai", "Sydney", "Berlin"]
+```
+
+#### 5️⃣ Remove Last Element (`pop`)
+
+> Remove the last element from `teaOrders` using `.pop()` and store it in `lastOrder`.
+
+```javascript
+let teaOrders = ["chai", "iced tea", "matcha", "earl grey"];
+const lastOrder = teaOrders.pop();
+console.log(teaOrders); // ["chai", "iced tea", "matcha"]
+console.log(lastOrder); // "earl grey"
+```
+
+#### 6️⃣ Create a Soft Copy (Reference Copy)
+
+> Both variables point to the **same memory reference**, so mutating one mutates the other.
+
+```javascript
+let popularTeas = ["green tea", "oolong tea", "chai"];
+let softCopyTeas = popularTeas;
+
+popularTeas.pop();
+console.log(softCopyTeas); // ["green tea", "oolong tea"]
+console.log(popularTeas); // ["green tea", "oolong tea"]
+```
+
+#### 7️⃣ Create a Hard Copy (Spread Operator / `slice`)
+
+> Creates a **new array in memory**, so mutating the original does not affect the copy.
+
+```javascript
+let topCities = ["Berlin", "Singapore", "New York"];
+let hardCopyCities = [...topCities];
+// Alternative: let hardCopyCities = topCities.slice();
+
+topCities.pop();
+console.log(hardCopyCities); // ["Berlin", "Singapore", "New York"]
+console.log(topCities); // ["Berlin", "Singapore"]
+```
+
+#### 8️⃣ Merge Two Arrays (`concat`)
+
+> Merge `europeanCities` and `asianCities` into `worldCities`.
+
+```javascript
+let europeanCities = ["Paris", "Rome"];
+let asianCities = ["Tokyo", "Bangkok"];
+let worldCities = europeanCities.concat(asianCities);
+
+console.log(worldCities); // ["Paris", "Rome", "Tokyo", "Bangkok"]
+console.log(typeof worldCities); // "object"
+```
+
+#### 9️⃣ Find Array Length (`length`)
+
+> Find the length of `teaMenu` and store it in `menuLength`.
+
+```javascript
+let teaMenu = ["Masala Chai", "Oolong tea", "green tea", "earl tea"];
+let menuLength = teaMenu.length;
+console.log(menuLength); // 4
+```
+
+#### 🔟 Check Element Existence (`includes`)
+
+> Check if `"London"` exists in `cityBucketList` and store the boolean result in `isLondonInList`.
+
+```javascript
+let cityBucketList = ["Kyoto", "London", "Cape Town", "Vancouver"];
+let isLondonInList = cityBucketList.includes("London");
+console.log(isLondonInList); // true
+```
