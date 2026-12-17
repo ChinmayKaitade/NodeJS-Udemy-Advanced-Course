@@ -237,3 +237,38 @@ let sm1 = Symbol();
 let sm2 = Symbol();
 console.log(sm1 == sm2); // false
 ```
+
+#### 🧱 Non-Primitives (`Object`, `Date`, `Array`) & Type Coercion
+
+- **`const` with Objects** – The variable reference cannot be reassigned, but the object's **properties can be mutated** or added.
+- **Type Coercion & Conversion** – Watch out for implicit conversion (like `"1" + 1` becoming `"11"`) and explicit conversion with `Number()`.
+
+```javascript
+// Objects (Properties can be modified even with const)
+const username = { firstName: "chinmay", isLoggedIn: true };
+
+username.firstName = "Mr. Chinmay";
+username.lastName = "Kaitade";
+
+console.log(username.firstName); // Mr. Chinmay
+console.log(username.lastName); // Kaitade
+console.log(typeof username); // object
+
+// Date Object
+let today = new Date();
+console.log(today); // Current date and time
+console.log(today.getDate()); // Day of the month (1-31)
+
+// Array
+let anotherUser = ["chinmay", true];
+console.log(anotherUser[0]); // chinmay
+
+// Implicit Type Coercion
+console.log("1" + 1); // "11" (String concatenation)
+
+// Explicit Type Conversion
+let isValue = "2abc";
+console.log(typeof Number(isValue)); // number (actual value is NaN)
+console.log(Number(null)); // 0
+console.log(Number(undefined)); // NaN
+```
