@@ -272,3 +272,77 @@ console.log(typeof Number(isValue)); // number (actual value is NaN)
 console.log(Number(null)); // 0
 console.log(Number(undefined)); // NaN
 ```
+
+---
+
+### 🔀 Five Challenges on Conditions in JavaScript
+
+#### 1️⃣ Check if a Number is Greater than Another
+
+```javascript
+let num1 = 5;
+let num2 = 8;
+
+console.log("I'm Regular Upper Code");
+
+if (num1 > num2) {
+  console.log("num1 is greater than num2");
+} else {
+  console.log("Nope, num1 is not greater"); // ✅ Executed
+}
+
+console.log("I'm Regular Bottom Code");
+```
+
+#### 2️⃣ Check if a String is Equal to Another String
+
+```javascript
+let username = "chai";
+let anotherUsername = "chai";
+
+if (username == anotherUsername) {
+  console.log("Pick Another Username"); // ✅ Executed
+} else {
+  console.log("You can Pick this Username");
+}
+```
+
+#### 3️⃣ Check if a Variable is a Number or Not
+
+```javascript
+// let score = 44;
+let score = "44";
+
+if (typeof score === "number") {
+  console.log("Yes, this is a number");
+} else {
+  console.log("No, that is not a number"); // ✅ Executed (type is "string")
+}
+```
+
+#### 4️⃣ Check if a Boolean Value is True or False
+
+```javascript
+let isTeaReady = false;
+
+if (isTeaReady) {
+  console.log("Tea is Ready");
+} else {
+  console.log("Tea is not Ready"); // ✅ Executed
+}
+```
+
+#### 5️⃣ Check if an Array is Empty or Not
+
+```javascript
+// let items = [];
+let items = ["item1"];
+
+console.log(items.length); // Output: 1
+
+if (items.length == 0) {
+  console.log("Array is empty");
+} else {
+  console.log("Array is not empty"); // ✅ Executed
+}
+```
