@@ -744,3 +744,86 @@ for (const tea of myTeas) {
 }
 console.log(shortTeas); // ["chai", "green tea", "black tea"]
 ```
+
+---
+
+## 🎯 Functions, Arrow Functions, `this` & Execution Context
+
+### 📚 Recommended Reading
+
+- 📖 **[How JavaScript Works Behind the Scenes — JavaScript Execution Context (freeCodeCamp)](https://www.freecodecamp.org/news/how-javascript-works-behind-the-scene-javascript-execution-context/)** – Deep dive into Global Execution Context, Function Execution Context, Memory Creation Phase, and Code Execution Phase.
+
+### 1️⃣ Basic Function Declaration (`makeTea`)
+
+> Write a function named `makeTea` that takes one parameter, `typeOfTea`, and returns a string like `"Making green tea"` when called with `"green tea"`. Store the result in a variable named `teaOrder`.
+
+```javascript
+function makeTea(typeOfTea) {
+  return `Making ${typeOfTea}`;
+}
+
+let teaOrder = makeTea("lemon tea");
+console.log(teaOrder); // "Making lemon tea"
+```
+
+### 2️⃣ Nested Functions & Execution Context (`orderTea`)
+
+> Create a function named `orderTea` that takes one parameter, `teaType`. Inside this function, create another function named `confirmOrder` that returns a message like `"Order Confirmed for Chai"`. Call `confirmOrder` from within `orderTea` and return the result.
+
+```javascript
+function orderTea(teaType) {
+  function confirmOrder() {
+    return `Order Confirmed for Chai`;
+  }
+  return confirmOrder();
+}
+
+let orderConfirmation = orderTea("green tea");
+console.log(orderConfirmation); // "Order Confirmed for Chai"
+```
+
+### 3️⃣ Arrow Function (`calculateTotal`)
+
+> Write an arrow function named `calculateTotal` that takes two parameters: `price` and `quantity`. The function should return the total cost by multiplying `price` and `quantity`. Store the result in a variable named `totalCost`.
+
+```javascript
+const calculateTotal = (price, quantity) => {
+  return price * quantity;
+};
+
+let totalCost = calculateTotal(499, 100);
+console.log(totalCost); // 49900
+```
+
+### 4️⃣ Higher-Order Function (`processTeaOrder`)
+
+> Write a function named `processTeaOrder` that takes another function, `makeTea`, as a parameter and calls it with the argument `"earl grey"`. Return the result of calling `makeTea`.
+
+```javascript
+function makeTea(typeOfTea) {
+  return `make tea: ${typeOfTea}`;
+}
+
+function processTeaOrder(teaFunction) {
+  return teaFunction("earl grey");
+}
+
+let order = processTeaOrder(makeTea);
+console.log(order); // "make tea: earl grey"
+```
+
+### 5️⃣ Function Returning a Function / Closures (`createTeaMaker`)
+
+> Write a function named `createTeaMaker` that returns another function. The returned function should take one parameter, `teaType`, and return a message like `"Making green tea"`. Store the returned function in a variable named `teaMaker` and call it with `"green tea"`.
+
+```javascript
+function createTeaMaker() {
+  return function (teaType) {
+    return `Making ${teaType}`;
+  };
+}
+
+let teaMaker = createTeaMaker();
+let result = teaMaker("oolong tea");
+console.log(result); // "Making oolong tea"
+```
