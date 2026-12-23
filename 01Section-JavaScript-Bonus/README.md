@@ -1,4 +1,8 @@
-# 🚀 NodeJS Udemy Advanced Course - Hitesh Choudhary & Piyush Garg
+# 🚀 NodeJS Udemy Advanced Course — Hitesh Choudhary & Piyush Garg
+
+> Comprehensive notes, concepts, and coding challenges from **Section 01: JavaScript - Bonus**.
+
+---
 
 ## 📌 Section 01: JavaScript - Bonus
 
@@ -10,13 +14,13 @@
 
 ---
 
-### ⚙️ Core Architecture: `V8 + Node.js`
+## ⚙️ Core Architecture: `V8 + Node.js`
 
 Combining the **V8 Engine** (which compiles JavaScript directly to native machine code) with **Node.js** (which provides C++ bindings, `libuv`, and system-level APIs) unlocks JavaScript far beyond the browser environment.
 
 ---
 
-### 🌐 What You Can Build with JavaScript
+## 🌐 What You Can Build with JavaScript
 
 - ✨ **Interactive Web Pages** – Dynamic DOM manipulation, animations, and real-time user interactions.
 - 💻 **Frontend Web Apps** – Single Page Applications (SPAs) and modern UIs using frameworks like React, Next.js, and Vue.
@@ -26,7 +30,7 @@ Combining the **V8 Engine** (which compiles JavaScript directly to native machin
 
 ---
 
-### 🧠 How JavaScript Executes Code Behind the Scenes
+## 🧠 How JavaScript Executes Code Behind the Scenes
 
 JavaScript is a **single-threaded, non-blocking, asynchronous, concurrent** runtime. Under the hood, execution relies on:
 
@@ -35,15 +39,15 @@ JavaScript is a **single-threaded, non-blocking, asynchronous, concurrent** runt
 - ⏳ **Callback / Task Queue & Microtask Queue** – Queues completed async callbacks (`Promises` get higher priority in the Microtask Queue).
 - 🔄 **Event Loop** – Continuously monitors the Call Stack and pushes queued callbacks onto the stack once it is empty.
 
-#### 🎥 Must-Watch Resource
+### 🎥 Must-Watch Resource
 
 - ▶️ **[What the heck is the event loop anyway? | Philip Roberts | JSConf EU](https://www.youtube.com/watch?v=8aGhZQkoFbQ)** – Visual breakdown of the Call Stack, Web APIs, Callback Queue, and Event Loop.
 
 ---
 
-### 📦 Datatypes, Variables & Constants in JavaScript
+## 📦 Datatypes, Variables & Constants
 
-#### 🖨️ Printing & Logging Output
+### 🖨️ Printing & Logging Output
 
 ```javascript
 console.log("Hello"); // Prints with a trailing newline
@@ -53,7 +57,7 @@ console.table({ city: "Nagpur" }); // Displays structured data in a table
 console.table({ city: "Pune" });
 ```
 
-#### 🗂️ JavaScript Data Types
+### 🗂️ JavaScript Data Types
 
 JavaScript has **8 data types** categorized into **Primitive** and **Non-Primitive (Reference)** types:
 
@@ -85,7 +89,7 @@ let getScore = score;
 console.log("getScore:", getScore); // Output: getScore: 100
 ```
 
-#### 🔄 Variable Reassignment (`let` vs `const`)
+### 🔄 Variable Reassignment (`let` vs `const`)
 
 - **`let`** – Block-scoped variable whose value **can** be reassigned.
 - **`const`** – Block-scoped constant whose binding **cannot** be reassigned after initialization.
@@ -104,9 +108,9 @@ console.log("Username is:", username);
 
 ---
 
-### 🧮 Operations in JavaScript
+## 🧮 Operations in JavaScript
 
-#### ➕ Arithmetic & Unary Operators
+### ➕ Arithmetic & Unary Operators
 
 ```javascript
 let score = 100;
@@ -128,7 +132,7 @@ let credits = 56;
 credits--; // 55
 ```
 
-#### ⚖️ Comparison Operators
+### ⚖️ Comparison Operators
 
 ```javascript
 let num1 = 3;
@@ -141,7 +145,7 @@ console.log(num1 > num3); // false (Greater than)
 console.log(num1 < num3); // true  (Less than)
 ```
 
-#### 🔗 Logical Operators
+### 🔗 Logical Operators
 
 - `&&` (**AND**) – Returns `true` only if **both** operands are true.
 - `||` (**OR**) – Returns `true` if **at least one** operand is true.
@@ -157,7 +161,7 @@ let isGoogleUser = false;
 console.log(isEmailUser || isGoogleUser); // true
 ```
 
-#### 📝 Assignment Operators
+### 📝 Assignment Operators
 
 ```javascript
 let score = 10 + 11; // 21
@@ -169,7 +173,7 @@ num1 += 5; // Shorthand addition assignment (15)
 console.log(num1); // Output: 15
 ```
 
-#### 🎯 Operator Precedence
+### 🎯 Operator Precedence
 
 Parentheses `()` carry the highest precedence, ensuring inner expressions evaluate first before outer operations.
 
@@ -183,19 +187,19 @@ console.log(score); // Output: 9
 
 ---
 
-### 🧩 Primitives & Non-Primitives in JavaScript
+## 🧩 Primitives & Non-Primitives
 
-#### 🗂️ Type Categories
+### 🗂️ Type Categories
 
-1. **Primitive Types** (Immutable, stored by value)
+1. **Primitive Types** _(Immutable, stored by value)_
 
 - `String`, `Boolean`, `Number`, `Null`, `Undefined`, `Symbol` _(plus `BigInt`)_
 
-2. **Non-Primitive Types** (Mutable, stored by reference)
+2. **Non-Primitive Types** _(Mutable, stored by reference)_
 
 - `Object`, `Functions`, `Array`
 
-#### 🧪 Primitive Examples & Wrapper Objects
+### 🧪 Primitive Examples & Wrapper Objects
 
 ```javascript
 // Number
@@ -221,10 +225,6 @@ let myString = "hello";
 let myStringOne = "hola";
 let username = "chinmay";
 
-// String concatenation (older way)
-// let oldGreet = myString + "Chinmay";
-// console.log(oldGreet);
-
 // Template literals (modern & cleaner)
 let greetMessage = `Hello ${username}`;
 console.log(greetMessage); // Hello chinmay
@@ -238,7 +238,7 @@ let sm2 = Symbol();
 console.log(sm1 == sm2); // false
 ```
 
-#### 🧱 Non-Primitives (`Object`, `Date`, `Array`) & Type Coercion
+### 🧱 Non-Primitives (`Object`, `Date`, `Array`) & Type Coercion
 
 - **`const` with Objects** – The variable reference cannot be reassigned, but the object's **properties can be mutated** or added.
 - **Type Coercion & Conversion** – Watch out for implicit conversion (like `"1" + 1` becoming `"11"`) and explicit conversion with `Number()`.
@@ -275,9 +275,9 @@ console.log(Number(undefined)); // NaN
 
 ---
 
-### 🔀 Five Challenges on Conditions in JavaScript
+## 🔀 Five Challenges on Conditions
 
-#### 1️⃣ Check if a Number is Greater than Another
+### 1️⃣ Check if a Number is Greater than Another
 
 ```javascript
 let num1 = 5;
@@ -294,7 +294,7 @@ if (num1 > num2) {
 console.log("I'm Regular Bottom Code");
 ```
 
-#### 2️⃣ Check if a String is Equal to Another String
+### 2️⃣ Check if a String is Equal to Another String
 
 ```javascript
 let username = "chai";
@@ -307,7 +307,7 @@ if (username == anotherUsername) {
 }
 ```
 
-#### 3️⃣ Check if a Variable is a Number or Not
+### 3️⃣ Check if a Variable is a Number or Not
 
 ```javascript
 // let score = 44;
@@ -320,7 +320,7 @@ if (typeof score === "number") {
 }
 ```
 
-#### 4️⃣ Check if a Boolean Value is True or False
+### 4️⃣ Check if a Boolean Value is True or False
 
 ```javascript
 let isTeaReady = false;
@@ -332,7 +332,7 @@ if (isTeaReady) {
 }
 ```
 
-#### 5️⃣ Check if an Array is Empty or Not
+### 5️⃣ Check if an Array is Empty or Not
 
 ```javascript
 // let items = [];
@@ -349,9 +349,9 @@ if (items.length == 0) {
 
 ---
 
-### 🔟 Ten Challenges on Arrays & Methods in JavaScript
+## 🔟 Ten Challenges on Arrays & Methods
 
-#### 1️⃣ Access the First Element
+### 1️⃣ Access the First Element
 
 > Declare an array `teaFlavors` containing `"green tea"`, `"black tea"`, and `"oolong tea"`. Access the first element and store it in `firstTea`.
 
@@ -361,7 +361,7 @@ const firstTea = teaFlavors[0];
 console.log(firstTea); // "green tea"
 ```
 
-#### 2️⃣ Access the Third Element
+### 2️⃣ Access the Third Element
 
 > Declare an array `cities` containing `"London"`, `"Tokyo"`, `"Paris"`, and `"New York"`. Access the third element and store it in `favoriteCity`.
 
@@ -371,7 +371,7 @@ const favoriteCity = cities[2];
 console.log(favoriteCity); // "Paris"
 ```
 
-#### 3️⃣ Modify an Element
+### 3️⃣ Modify an Element
 
 > Change the second element of `teaTypes` (`["herbal tea", "white tea", "masala chai"]`) to `"jasmine tea"`.
 
@@ -381,7 +381,7 @@ teaTypes[1] = "jasmine tea";
 console.log(teaTypes); // ["herbal tea", "jasmine tea", "masala chai"]
 ```
 
-#### 4️⃣ Add Element to End (`push`)
+### 4️⃣ Add Element to End (`push`)
 
 > Declare `citiesVisited` with `["Mumbai", "Sydney"]` and add `"Berlin"` using `.push()`.
 
@@ -391,7 +391,7 @@ citiesVisited.push("Berlin");
 console.log(citiesVisited); // ["Mumbai", "Sydney", "Berlin"]
 ```
 
-#### 5️⃣ Remove Last Element (`pop`)
+### 5️⃣ Remove Last Element (`pop`)
 
 > Remove the last element from `teaOrders` using `.pop()` and store it in `lastOrder`.
 
@@ -402,7 +402,7 @@ console.log(teaOrders); // ["chai", "iced tea", "matcha"]
 console.log(lastOrder); // "earl grey"
 ```
 
-#### 6️⃣ Create a Soft Copy (Reference Copy)
+### 6️⃣ Create a Soft Copy (Reference Copy)
 
 > Both variables point to the **same memory reference**, so mutating one mutates the other.
 
@@ -415,7 +415,7 @@ console.log(softCopyTeas); // ["green tea", "oolong tea"]
 console.log(popularTeas); // ["green tea", "oolong tea"]
 ```
 
-#### 7️⃣ Create a Hard Copy (Spread Operator / `slice`)
+### 7️⃣ Create a Hard Copy (Spread Operator / `slice`)
 
 > Creates a **new array in memory**, so mutating the original does not affect the copy.
 
@@ -429,7 +429,7 @@ console.log(hardCopyCities); // ["Berlin", "Singapore", "New York"]
 console.log(topCities); // ["Berlin", "Singapore"]
 ```
 
-#### 8️⃣ Merge Two Arrays (`concat`)
+### 8️⃣ Merge Two Arrays (`concat`)
 
 > Merge `europeanCities` and `asianCities` into `worldCities`.
 
@@ -442,7 +442,7 @@ console.log(worldCities); // ["Paris", "Rome", "Tokyo", "Bangkok"]
 console.log(typeof worldCities); // "object"
 ```
 
-#### 9️⃣ Find Array Length (`length`)
+### 9️⃣ Find Array Length (`length`)
 
 > Find the length of `teaMenu` and store it in `menuLength`.
 
@@ -452,7 +452,7 @@ let menuLength = teaMenu.length;
 console.log(menuLength); // 4
 ```
 
-#### 🔟 Check Element Existence (`includes`)
+### 🔟 Check Element Existence (`includes`)
 
 > Check if `"London"` exists in `cityBucketList` and store the boolean result in `isLondonInList`.
 
@@ -464,9 +464,9 @@ console.log(isLondonInList); // true
 
 ---
 
-### 🔁 Introduction to Loops in JavaScript
+## 🔁 Introduction to Loops
 
-#### 1️⃣ Sum of Numbers from 1 to 5 (`while` loop)
+### 1️⃣ Sum of Numbers from 1 to 5 (`while` loop)
 
 > Write a `while` loop that calculates the sum of all numbers from `1` to `5` and stores the result in `sum`.
 
@@ -475,14 +475,13 @@ let sum = 0;
 let i = 1;
 
 while (i <= 5) {
-  // sum = sum + i;
   sum += i;
   i++;
 }
 console.log(sum); // 15
 ```
 
-#### 2️⃣ Countdown from 5 to 1 (`while` loop)
+### 2️⃣ Countdown from 5 to 1 (`while` loop)
 
 > Write a `while` loop that counts down from `5` to `1` and stores the numbers in an array named `countdown`.
 
@@ -497,7 +496,7 @@ while (j > 0) {
 console.log(countdown); // [5, 4, 3, 2, 1]
 ```
 
-#### 3️⃣ Collect Favorite Tea Types Until `"stop"` (`do-while` loop)
+### 3️⃣ Collect Favorite Tea Types Until `"stop"` (`do-while` loop)
 
 > Write a `do-while` loop that prompts a user to enter their favorite tea type until they enter `"stop"`. Store each tea type in `teaCollection`. _(Best run in a browser environment where `prompt()` is available.)_
 
@@ -514,7 +513,7 @@ do {
 } while (tea !== "stop");
 ```
 
-#### 4️⃣ Sum Numbers from 1 to 3 (`do-while` loop)
+### 4️⃣ Sum Numbers from 1 to 3 (`do-while` loop)
 
 > Demonstrates a `do-while` loop executing the body at least once before evaluating the condition.
 
@@ -530,7 +529,7 @@ do {
 console.log(total); // 6
 ```
 
-#### 5️⃣ Multiply Array Elements by 2 (`for` loop)
+### 5️⃣ Multiply Array Elements by 2 (`for` loop)
 
 > Write a `for` loop that multiplies each element in `[2, 4, 6]` by `2` and stores the results in `multipliedNumbers`.
 
@@ -539,14 +538,12 @@ let multipliedNumbers = [];
 let numbers = [2, 4, 6];
 
 for (let l = 0; l < numbers.length; l++) {
-  // let takeNumber = numbers[l] * 2;
-  // multipliedNumbers.push(takeNumber);
   multipliedNumbers.push(numbers[l] * 2);
 }
 console.log(multipliedNumbers); // [4, 8, 12]
 ```
 
-#### 6️⃣ Copy Cities into a New Array (`for` loop)
+### 6️⃣ Copy Cities into a New Array (`for` loop)
 
 > Write a `for` loop that lists all the cities in `["Paris", "New York", "Tokyo", "London"]` and stores each city in `cityList`.
 
@@ -559,4 +556,191 @@ for (let c = 0; c < cities.length; c++) {
   cityList.push(myCity);
 }
 console.log(cityList); // ["Paris", "New York", "Tokyo", "London"]
+```
+
+---
+
+## 🔄 Ten Advanced Loop Challenges
+
+### 1️⃣ Stop Loop When `"chai"` is Found (`for` + `break`)
+
+> Write a `for` loop that loops through `["green tea", "black tea", "chai", "oolong tea"]` and stops when it finds `"chai"`. Store all teas before `"chai"` in `selectedTeas`.
+
+```javascript
+let teas = ["green tea", "black tea", "chai", "oolong tea"];
+let selectedTeas = [];
+
+for (let i = 0; i < teas.length; i++) {
+  if (teas[i] === "chai") {
+    break; // Stops before pushing "chai"
+  }
+  selectedTeas.push(teas[i]);
+}
+console.log(selectedTeas); // ["green tea", "black tea"]
+```
+
+### 2️⃣ Skip `"Paris"` (`for` + `continue`)
+
+> Write a `for` loop that loops through `["London", "New York", "Paris", "Berlin"]` and skips `"Paris"`. Store the other cities in `visitedCities`.
+
+```javascript
+let cities = ["London", "New York", "Paris", "Berlin"];
+let visitedCities = [];
+
+for (let i = 0; i < cities.length; i++) {
+  if (cities[i] === "Paris" || cities[i] === "paris") {
+    continue;
+  }
+  visitedCities.push(cities[i]);
+}
+console.log(visitedCities); // ["London", "New York", "Berlin"]
+```
+
+### 3️⃣ Stop When Number `4` is Found (`for-of` + `break`)
+
+> Use a `for-of` loop to iterate through `[1, 2, 3, 4, 5]` and stop when `4` is found. Store the numbers before `4` in `smallNumbers`.
+
+```javascript
+let numbers = [1, 2, 3, 4, 5];
+let smallNumbers = [];
+
+for (const num of numbers) {
+  if (num === 4) {
+    break;
+  }
+  smallNumbers.push(num);
+}
+console.log(smallNumbers); // [1, 2, 3]
+```
+
+### 4️⃣ Skip `"herbal tea"` (`for-of` + `continue`)
+
+> Use a `for-of` loop to iterate through `["chai", "green tea", "herbal tea", "black tea"]` and skip `"herbal tea"`. Store the other teas in `preferredTeas`.
+
+```javascript
+let teaTypes = ["chai", "green tea", "herbal tea", "black tea"];
+let preferredTeas = [];
+
+for (const tea of teaTypes) {
+  if (tea === "herbal tea") {
+    continue;
+  }
+  preferredTeas.push(tea);
+}
+console.log(preferredTeas); // ["chai", "green tea", "black tea"]
+```
+
+### 5️⃣ Stop Object Loop at `"Berlin"` (`for-in` + `break`)
+
+> Use a `for-in` loop to loop through `citiesPopulation`. Stop when `"Berlin"` is found and store all previous cities' populations in `cityNewPopulations`.
+
+```javascript
+let citiesPopulation = {
+  London: 8900000,
+  "New York": 8400000,
+  Paris: 2200000,
+  Berlin: 3500000,
+};
+
+let cityNewPopulations = {};
+
+for (const city in citiesPopulation) {
+  if (city == "Berlin") {
+    break;
+  }
+  cityNewPopulations[city] = citiesPopulation[city];
+}
+console.log(cityNewPopulations);
+// { London: 8900000, "New York": 8400000, Paris: 2200000 }
+```
+
+### 6️⃣ Skip Cities Below 3 Million (`for-in` + `continue`)
+
+> Use a `for-in` loop to loop through `worldCities`. Skip any city with a population below `3000000` and store the rest in `largeCities`.
+
+```javascript
+let worldCities = {
+  Sydney: 5000000,
+  Tokyo: 9000000,
+  Berlin: 3500000,
+  Paris: 2200000,
+};
+let largeCities = {};
+
+for (const city in worldCities) {
+  if (worldCities[city] < 3000000) {
+    continue;
+  }
+  largeCities[city] = worldCities[city];
+}
+console.log(largeCities);
+// { Sydney: 5000000, Tokyo: 9000000, Berlin: 3500000 }
+```
+
+### 7️⃣ Stop Adding at `"chai"` (`forEach` + `return`)
+
+> Write a `forEach` loop through `["earl grey", "green tea", "chai", "oolong tea"]`. Skip `"chai"` using `return` _(note: `forEach` does not support `break` directly, so `return` skips the current callback)_.
+
+```javascript
+let teaCollection = ["earl grey", "green tea", "chai", "oolong tea"];
+let availableTeas = [];
+
+teaCollection.forEach((tea) => {
+  if (tea == "chai") {
+    return;
+  }
+  availableTeas.push(tea);
+});
+console.log(availableTeas); // ["earl grey", "green tea", "oolong tea"]
+```
+
+### 8️⃣ Skip `"Sydney"` (`forEach` + `return`)
+
+> Write a `forEach` loop through `["Berlin", "Tokyo", "Sydney", "Paris"]`. Skip `"Sydney"` and store the other cities in `traveledCities`.
+
+```javascript
+let myWorldCities = ["Berlin", "Tokyo", "Sydney", "Paris"];
+let traveledCities = [];
+
+myWorldCities.forEach((city) => {
+  if (city === "Sydney") {
+    return;
+  }
+  traveledCities.push(city);
+});
+console.log(traveledCities); // ["Berlin", "Tokyo", "Paris"]
+```
+
+### 9️⃣ Skip `7` & Double the Rest (`for` + `continue`)
+
+> Write a `for` loop that iterates through `[2, 5, 7, 9]`. Skip `7` and multiply the rest by `2`. Store the results in `doubledNumbers`.
+
+```javascript
+let myNumbers = [2, 5, 7, 9];
+let doubledNumbers = [];
+
+for (let i = 0; i < myNumbers.length; i++) {
+  if (myNumbers[i] === 7) {
+    continue;
+  }
+  doubledNumbers.push(myNumbers[i] * 2);
+}
+console.log(doubledNumbers); // [4, 10, 18]
+```
+
+### 🔟 Stop When Tea Name Length > 10 (`for-of` + `break`)
+
+> Use a `for-of` loop to iterate through `["chai", "green tea", "black tea", "jasmine tea", "herbal tea"]` and stop when the length of the current tea name is greater than `10`. Store the teas iterated over in `shortTeas`.
+
+```javascript
+let myTeas = ["chai", "green tea", "black tea", "jasmine tea", "herbal tea"];
+let shortTeas = [];
+
+for (const tea of myTeas) {
+  if (tea.length > 10) {
+    break;
+  }
+  shortTeas.push(tea);
+}
+console.log(shortTeas); // ["chai", "green tea", "black tea"]
 ```
