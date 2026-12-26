@@ -6,7 +6,7 @@
 
 ## 📌 What is Node.js & Why Use It for Server-Side Development?
 
-### ❓ Node.js — Framework, Library, or Runtime?
+### Node.js — Framework, Library, or Runtime?
 
 - ❌ **Not a Framework** – It does not enforce a rigid application structure (like Express, NestJS, or Next.js do).
 - ❌ **Not a Library** – It is not just a collection of helper functions you import into an existing app.
@@ -61,3 +61,36 @@ After installing, open your terminal (or VS Code integrated terminal) and run:
 node -v   # Check installed Node.js version
 npm -v    # Check installed npm (Node Package Manager) version
 ```
+
+---
+
+## 📝 Your First Node.js Script: Writing & Running Hello World
+
+Create a file named `script.js` and add the following code:
+
+```javascript
+console.log("Hello from script.js file");
+
+const a = 1;
+const b = 2;
+
+const sum = a + b;
+console.log("sum is", sum);
+```
+
+### ▶️ Run the Script in Terminal
+
+Execute the file using the `node` command:
+
+```bash
+node script.js
+```
+
+**Output:**
+
+```text
+Hello World from script.js file
+sum is 3
+```
+
+
