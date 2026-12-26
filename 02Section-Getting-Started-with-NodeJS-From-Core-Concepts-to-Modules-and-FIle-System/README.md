@@ -16,11 +16,11 @@
 
 Originally, JavaScript was built strictly for the web browser and came with a major limitation: **it could only execute inside a browser window**. Every major browser uses its own JavaScript engine to run JS code:
 
-| Browser             | JavaScript Engine                    |
-| :------------------ | :----------------------------------- |
-| **Google Chrome**   | ⚡ **V8** _(Open Source)_            |
-| **Mozilla Firefox** | 🕷️ **SpiderMonkey**                  |
-| **Safari**          | 🧭 **Apple WebKit (JavaScriptCore)** |
+| Browser | JavaScript Engine |
+| :--- | :--- |
+| **Google Chrome** | ⚡ **V8** _(Open Source)_ |
+| **Mozilla Firefox** | 🕷️ **SpiderMonkey** |
+| **Safari** | 🧭 **Apple WebKit (JavaScriptCore)** |
 
 ### ⚙️ How Node.js Was Created
 
@@ -36,11 +36,11 @@ In **2009**, **Ryan Dahl** took Chrome's open-source **V8 Engine** and embedded 
 
 > Official Website: 🟢 **[Node.js](https://nodejs.org/en)**
 
-- 💻 **Run JS Outside the Browser** – Execute scripts directly on your OS terminal or server.
-- 🖥️ **Build Web Servers** – Create scalable REST APIs, GraphQL servers, and real-time backends with JS.
-- ⌨️ **Build CLI Tools** – Develop powerful command-line utilities and developer tooling.
-- 📱 **Build iOS & Android Apps** – Power backend services and tooling for cross-platform mobile ecosystems (e.g., React Native, Expo).
-- ⌚ **Build IoT & Watch Apps** – Run lightweight JavaScript services on smart devices, wearables, and embedded hardware.
+* 💻 **Run JS Outside the Browser** – Execute scripts directly on your OS terminal or server.
+* 🖥️ **Build Web Servers** – Create scalable REST APIs, GraphQL servers, and real-time backends with JS.
+* ⌨️ **Build CLI Tools** – Develop powerful command-line utilities and developer tooling.
+* 📱 **Build iOS & Android Apps** – Power backend services and tooling for cross-platform mobile ecosystems (e.g., React Native, Expo).
+* ⌚ **Build IoT & Watch Apps** – Run lightweight JavaScript services on smart devices, wearables, and embedded hardware.
 
 ---
 
@@ -50,8 +50,8 @@ In **2009**, **Ryan Dahl** took Chrome's open-source **V8 Engine** and embedded 
 
 > Download the **LTS (Long-Term Support)** version from 🟢 **[nodejs.org](https://nodejs.org/en)**.
 
-- 🟢 **Even-numbered versions** (e.g., `v20`, `v22`, `v24`) are **LTS** — stable, widely supported, and typically recommended for production and local development.
-- 🧪 **Odd-numbered versions** (e.g., `v21`, `v23`) are **Current** — intended for testing the latest experimental features and generally not used for production.
+* 🟢 **Even-numbered versions** (e.g., `v20`, `v22`, `v24`) are **LTS** — stable, widely supported, and typically recommended for production and local development.
+* 🧪 **Odd-numbered versions** (e.g., `v21`, `v23`) are **Current** — intended for testing the latest experimental features and generally not used for production.
 
 ### ✅ Verify Installation in Terminal
 
@@ -106,14 +106,14 @@ There are **two different environments** to run JavaScript, and each provides it
 
 ### 📊 Side-by-Side Comparison
 
-| Feature / API                        | 🌐 Browser JavaScript             | 🟢 Node.js                                           |
-| ------------------------------------ | --------------------------------- | ---------------------------------------------------- |
-| **Core JS Language**                 | ✅ Supported                      | ✅ Supported                                         |
-| **`alert()` / `prompt()`**           | ✅ Browser API (works in browser) | ❌ `ReferenceError: alert is not defined`            |
-| **DOM (`document`, `window`)**       | ✅ Available                      | ❌ Not available                                     |
-| **File System (`fs`)**               | ❌ Restricted for security        | ✅ Full OS file read/write access                    |
-| **`setTimeout()` / `setInterval()`** | ✅ Provided by **Web APIs**       | ✅ Provided by **Node.js C++ APIs (`libuv` timers)** |
-| **`fetch()`**                        | ✅ Built-in Web API               | ✅ Built-in _(Node.js v18+)_                         |
+| Feature / API | 🌐 Browser JavaScript | 🟢 Node.js |
+| --- | --- | --- |
+| **Core JS Language** | ✅ Supported | ✅ Supported |
+| **`alert()` / `prompt()`** | ✅ Browser API (works in browser) | ❌ `ReferenceError: alert is not defined` |
+| **DOM (`document`, `window`)** | ✅ Available | ❌ Not available |
+| **File System (`fs`)** | ❌ Restricted for security | ✅ Full OS file read/write access |
+| **`setTimeout()` / `setInterval()`** | ✅ Provided by **Web APIs** | ✅ Provided by **Node.js C++ APIs (`libuv` timers)** |
+| **`fetch()`** | ✅ Built-in Web API | ✅ Built-in *(Node.js v18+)* |
 
 ### 🧪 Example: Why `alert()` Fails in Node.js
 
@@ -153,9 +153,9 @@ When you call `require("<module_name>")`, Node.js generally resolves it in this 
 4. **Throws an error** (`MODULE_NOT_FOUND`) if it cannot be found.
 
 ```javascript
-require("fs"); // 1. Built-in module
+require("fs");           // 1. Built-in module
 require("jsonwebtoken"); // 2. 3rd-party module (via npm install)
-require("./math.js"); // 3. Custom local module
+require("./math.js");    // 3. Custom local module
 ```
 
 ### 📂 File System (`fs`) Module Example
@@ -170,3 +170,33 @@ const fs = require("fs"); // Built-in module
 const content = fs.readFileSync("notes.txt", "utf-8");
 console.log(content);
 ```
+
+---
+
+## 🛠️ Working with Third-Party Modules using `npm` and `package.json`
+
+### 📦 What is `npm`?
+
+**`npm` (Node Package Manager)** is the default package manager for Node.js, used to install, manage, and share third-party packages and libraries.
+
+```bash
+npm init -y               # Initialize a new project and generate package.json
+npm install @types/node   # Install TypeScript type definitions for Node.js
+```
+
+### 📄 `package.json` — Project Configuration File
+
+Located in the **root directory** of your project, `package.json` acts as the manifest/config file containing key metadata:
+
+* **`name`** – Name of your project/package.
+* **`version`** – Current semantic version of your project (e.g., `1.0.0`).
+* **`scripts`** – Custom terminal shortcuts (e.g., `start`, `dev`, `test`).
+* **`dependencies`** – List of third-party packages required to run the project.
+
+### 🔒 `package-lock.json`
+
+Automatically generated when packages are installed. It locks the **exact versions** and dependency tree of every installed package so that everyone working on the project gets identical installations.
+
+### 🧩 Useful Package Example: `@types/node`
+
+* Installing `@types/node` provides **TypeScript definitions and VS Code IntelliSense (auto-complete)** for built-in Node.js modules like `fs`, `path`, and `http`.
