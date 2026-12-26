@@ -158,19 +158,6 @@ require("jsonwebtoken"); // 2. 3rd-party module (via npm install)
 require("./math.js");    // 3. Custom local module
 ```
 
-### 📂 File System (`fs`) Module Example
-
-Reading a text file synchronously using the built-in `fs` module:
-
-```javascript
-const fs = require("fs"); // Built-in module
-
-// console.log(fs); // Prints all available methods on the fs module
-
-const content = fs.readFileSync("notes.txt", "utf-8");
-console.log(content);
-```
-
 ---
 
 ## 🛠️ Working with Third-Party Modules using `npm` and `package.json`
@@ -200,3 +187,35 @@ Automatically generated when packages are installed. It locks the **exact versio
 ### 🧩 Useful Package Example: `@types/node`
 
 * Installing `@types/node` provides **TypeScript definitions and VS Code IntelliSense (auto-complete)** for built-in Node.js modules like `fs`, `path`, and `http`.
+
+---
+
+## 📂 Using the File System (`fs`) Module to Read and Write Files
+
+The built-in `fs` module lets you interact directly with the operating system's file system (reading, writing, appending, creating/removing directories, and deleting files).
+
+```javascript
+const fs = require("fs"); // Built-in module
+
+// console.log(fs); // Prints all available methods on the fs module
+
+// Read file contents synchronously
+const content = fs.readFileSync("notes.txt", "utf-8");
+
+// Write (create or overwrite) a file synchronously
+fs.writeFileSync("copy.txt", "Random things in developer mind!!", "utf-8");
+
+console.log(content);
+```
+
+### 🧰 Common Synchronous `fs` Methods
+
+| Method | Purpose |
+| --- | --- |
+| **`fs.readFileSync()`** | Reads the entire contents of a file |
+| **`fs.writeFileSync()`** | Creates a new file or overwrites an existing one |
+| **`fs.appendFileSync()`** | Appends data to the end of a file |
+| **`fs.mkdirSync()`** | Creates a new directory/folder |
+| **`fs.rmdirSync()`** | Removes an empty directory |
+| **`fs.unlinkSync()`** | Deletes a file |
+
