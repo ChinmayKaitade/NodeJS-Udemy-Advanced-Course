@@ -28,7 +28,6 @@ In **2009**, **Ryan Dahl** took Chrome's open-source **V8 Engine** and embedded 
 
 ```text
 ⚡ V8 Engine (Open Source)  +  🛠️ C++ Program (System APIs / libuv)  =  🟢 Node.js Runtime
-
 ```
 
 ---
@@ -42,3 +41,23 @@ In **2009**, **Ryan Dahl** took Chrome's open-source **V8 Engine** and embedded 
 - ⌨️ **Build CLI Tools** – Develop powerful command-line utilities and developer tooling.
 - 📱 **Build iOS & Android Apps** – Power backend services and tooling for cross-platform mobile ecosystems (e.g., React Native, Expo).
 - ⌚ **Build IoT & Watch Apps** – Run lightweight JavaScript services on smart devices, wearables, and embedded hardware.
+
+---
+
+## 💻 Installing Node.js & Setting Up a Local Development Environment
+
+### 📥 Which Version Should You Download?
+
+> Download the **LTS (Long-Term Support)** version from 🟢 **[nodejs.org](https://nodejs.org/en)**.
+
+- 🟢 **Even-numbered versions** (e.g., `v20`, `v22`, `v24`) are **LTS** — stable, widely supported, and typically recommended for production and local development.
+- 🧪 **Odd-numbered versions** (e.g., `v21`, `v23`) are **Current** — intended for testing the latest experimental features and generally not used for production.
+
+### ✅ Verify Installation in Terminal
+
+After installing, open your terminal (or VS Code integrated terminal) and run:
+
+```bash
+node -v   # Check installed Node.js version
+npm -v    # Check installed npm (Node Package Manager) version
+```
