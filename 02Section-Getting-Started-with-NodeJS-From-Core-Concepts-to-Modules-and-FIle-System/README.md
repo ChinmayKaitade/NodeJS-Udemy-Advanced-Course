@@ -266,9 +266,45 @@ fs.readFile("notes.txt", "utf-8", function (error, data) {
 
 ```text
 Starting Script
-Content <contents of notes.txt>     <-- Blocks until finished
-Ending Script                       <-- Runs only after Sync read completes
+Content <contents of notes.txt>         <-- Blocks until finished
+Ending Script                           <-- Runs only after Sync read completes
 Content Fetched <contents of notes.txt> <-- Async callback runs once I/O finishes
 ```
 
+---
 
+## 🧠 The Internal Architecture of Node.js: Event Loop & Thread Pool
+
+Node.js is often called **single-threaded**, which is true for the **JavaScript main thread**—but behind the scenes, it uses **libuv** (a C library) to handle asynchronous I/O concurrently via the **Event Loop** and a **Thread Pool**.
+
+### 🔄 Request Execution Flow
+
+```text
+📥 Incoming Request
+        │
+        ▼
+  📋 Event Queue (FIFO)
+        │
+        ▼
+  🔁 Event Loop (Main Thread)
+        │
+   ┌────┴─────────────────────────┐
+   │                              │
+   ▼                              ▼
+🛑 Blocking (Sync)          ⚡ Non-Blocking (Async)
+Runs on Main Thread         Offloaded to libuv Thread Pool / OS
+(blocks other requests)     (default: 4 threads, configurable)
+                                  │
+                                  ▼
+                            ✅ Callback pushed back to Event Queue
+                            when work completes
+```
+
+### 🔑 Core Components
+
+- **V8 Engine** – Executes JavaScript code synchronously on the single main thread (Call Stack).
+- **Event Queue** – Holds incoming requests and callbacks waiting to be picked up.
+- **Event Loop** – Continuously monitors the Call Stack and Event Queue, executing ready callbacks and delegating heavy async work.
+- **libuv Thread Pool** – A pool of worker threads (**default size: `4`**, customizable via `UV_THREADPOOL_SIZE`) that handles blocking C++ operations like `fs` file I/O, `crypto`, `zlib`, and DNS lookups without stalling the main thread.
+
+> 💡 **Best Practice:** Always prefer **non-blocking (async)** methods for I/O in web servers so a single slow operation doesn't block all other users.
