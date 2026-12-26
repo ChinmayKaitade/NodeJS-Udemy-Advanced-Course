@@ -122,3 +122,51 @@ alert("This is an alert message");
 // 🌐 Browser: Opens a popup dialog box
 // 🟢 Node.js: ❌ ReferenceError: alert is not defined
 ```
+
+---
+
+## 📦 Understanding Node.js Modules & Their Role in Structuring Code
+
+Modules help break large applications into reusable, maintainable pieces of code.
+
+### 🗂️ Types of Modules in Node.js
+
+1. **Built-in (Core) Modules** – Shipped directly with Node.js (no installation needed), e.g., `fs`, `path`, `http`, `os`.
+2. **Third-Party (External) Modules** – Community packages installed via `npm install`, e.g., `jsonwebtoken`, `express`.
+3. **Custom (Local) Modules** – Your own JavaScript files imported using a relative path, e.g., `./math.js`.
+
+### 🔄 The Node.js Module Wrapper Function & `require()`
+
+Behind the scenes, Node.js wraps every CommonJS file inside a **wrapper function** that provides `exports`, `require`, `module`, `__filename`, and `__dirname`:
+
+```javascript
+(function (exports, require, module, __filename, __dirname) {
+  // Your module code actually lives here
+});
+```
+
+When you call `require("<module_name>")`, Node.js generally resolves it in this order:
+
+1. Checks if it is a **built-in module** (e.g., `require("fs")`).
+2. Checks `node_modules` for a **third-party installed package** (e.g., `require("jsonwebtoken")`).
+3. Resolves relative/local **custom modules** when a path prefix like `./` or `../` is given (e.g., `require("./math.js")`).
+4. **Throws an error** (`MODULE_NOT_FOUND`) if it cannot be found.
+
+```javascript
+require("fs"); // 1. Built-in module
+require("jsonwebtoken"); // 2. 3rd-party module (via npm install)
+require("./math.js"); // 3. Custom local module
+```
+
+### 📂 File System (`fs`) Module Example
+
+Reading a text file synchronously using the built-in `fs` module:
+
+```javascript
+const fs = require("fs"); // Built-in module
+
+// console.log(fs); // Prints all available methods on the fs module
+
+const content = fs.readFileSync("notes.txt", "utf-8");
+console.log(content);
+```

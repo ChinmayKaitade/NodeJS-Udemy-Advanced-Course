@@ -1,0 +1,9 @@
+## Understanding Node.js Modules and Their Role in Structuring Code
+
+Modules
+
+1. Built-in modules
+2. 3rd party(external modules) - npm install
+3. custom modules(my own modules)
+
+File System Module
