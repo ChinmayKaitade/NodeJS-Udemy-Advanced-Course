@@ -1,4 +1,4 @@
-# 🚀 Getting Started with Node.js — Core Concepts, Modules & File System
+# 🚀 Section-02: Getting Started with Node.js — Core Concepts, Modules & File System
 
 > Structured notes on **Node.js**, its architecture, and why it is used for server-side development.
 
@@ -89,7 +89,7 @@ node script.js
 **Output:**
 
 ```text
-Hello World from script.js file
+Hello from script.js file
 sum is 3
 ```
 
@@ -307,4 +307,4 @@ Runs on Main Thread         Offloaded to libuv Thread Pool / OS
 - **Event Loop** – Continuously monitors the Call Stack and Event Queue, executing ready callbacks and delegating heavy async work.
 - **libuv Thread Pool** – A pool of worker threads (**default size: `4`**, customizable via `UV_THREADPOOL_SIZE`) that handles blocking C++ operations like `fs` file I/O, `crypto`, `zlib`, and DNS lookups without stalling the main thread.
 
-> 💡 **Best Practice:** Always prefer **non-blocking (async)** methods for I/O in web servers so a single slow operation doesn't block all other users.
+> 💡 **Best Practice:** Generally prefer **non-blocking (async)** methods for I/O in web servers so a single slow operation doesn't block all other users.
