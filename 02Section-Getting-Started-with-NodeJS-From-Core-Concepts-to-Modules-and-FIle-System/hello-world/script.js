@@ -5,3 +5,5 @@ const b = 2;
 
 const sum = a + b;
 console.log("sum is", sum);
+
+alert("This is an alert message");

@@ -93,4 +93,32 @@ Hello World from script.js file
 sum is 3
 ```
 
+---
 
+## ⚖️ Node.js vs Browser JavaScript Engines: Key Differences
+
+There are **two different environments** to run JavaScript, and each provides its own set of extra APIs on top of the core JS engine:
+
+```text
+🌐 Browser Environment  =  JavaScript Engine  +  Browser / Web APIs (DOM, alert, window, setTimeout)
+🟢 Node.js Environment  =  JavaScript Engine  +  Node.js System APIs (fs, http, path, os, setTimeout)
+```
+
+### 📊 Side-by-Side Comparison
+
+| Feature / API                        | 🌐 Browser JavaScript             | 🟢 Node.js                                           |
+| ------------------------------------ | --------------------------------- | ---------------------------------------------------- |
+| **Core JS Language**                 | ✅ Supported                      | ✅ Supported                                         |
+| **`alert()` / `prompt()`**           | ✅ Browser API (works in browser) | ❌ `ReferenceError: alert is not defined`            |
+| **DOM (`document`, `window`)**       | ✅ Available                      | ❌ Not available                                     |
+| **File System (`fs`)**               | ❌ Restricted for security        | ✅ Full OS file read/write access                    |
+| **`setTimeout()` / `setInterval()`** | ✅ Provided by **Web APIs**       | ✅ Provided by **Node.js C++ APIs (`libuv` timers)** |
+| **`fetch()`**                        | ✅ Built-in Web API               | ✅ Built-in _(Node.js v18+)_                         |
+
+### 🧪 Example: Why `alert()` Fails in Node.js
+
+```javascript
+alert("This is an alert message");
+// 🌐 Browser: Opens a popup dialog box
+// 🟢 Node.js: ❌ ReferenceError: alert is not defined
+```
