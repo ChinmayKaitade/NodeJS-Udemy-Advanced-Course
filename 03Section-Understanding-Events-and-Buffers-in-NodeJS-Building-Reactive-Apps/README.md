@@ -140,3 +140,91 @@ eventEmitter.emit("error", new Error("Something Went Wrong!"));
 ```text
 Error Occurred: Something Went Wrong!
 ```
+
+---
+
+## 💬 Building a Real-Time Chat App with Custom Events in Node.js
+
+A modular chat room implementation using **`EventEmitter`** and a JavaScript **`Set`** to track active users and emit lifecycle events (`join`, `message`, `leave`).
+
+### 1️⃣ `chatRoom.js` (Custom Module)
+
+```javascript
+const EventEmitter = require("events");
+
+class ChatRoom extends EventEmitter {
+  constructor() {
+    super();
+    this.users = new Set(); // Stores unique active users
+  }
+
+  join(user) {
+    this.users.add(user);
+    this.emit("join", user);
+  }
+
+  sendMessage(user, message) {
+    if (this.users.has(user)) {
+      this.emit("message", user, message);
+    } else {
+      console.log(`${user} is not in chat!`);
+    }
+  }
+
+  leave(user) {
+    if (this.users.has(user)) {
+      this.users.delete(user);
+      this.emit("leave", user);
+    } else {
+      console.log(`${user} is not in chat!`);
+    }
+  }
+}
+
+module.exports = ChatRoom;
+```
+
+### 2️⃣ `index.js` (Event Listeners & Simulation)
+
+```javascript
+const ChatRoom = require("./chatRoom.js");
+
+const chat = new ChatRoom();
+
+// Register event listeners
+chat.on("join", (user) => {
+  console.log(`${user} has joined a chat`);
+});
+
+chat.on("message", (user, message) => {
+  console.log(`${user} : ${message}`);
+});
+
+chat.on("leave", (user) => {
+  console.log(`${user} has left the chat`);
+});
+
+// Simulating the chat
+chat.join("Alice");
+chat.join("Bob");
+
+chat.sendMessage("Alice", "Hey Bob, Hello to Everyone!");
+chat.sendMessage("Bob", "Hey Alice, Hello to Everyone!");
+
+chat.leave("Alice");
+chat.sendMessage("Alice", "This message won't be sent!");
+chat.leave("Bob");
+// chat.sendMessage("Bob", "This message won't be sent!");
+```
+
+### 🖥️ Console Output
+
+```text
+Alice has joined a chat
+Bob has joined a chat
+Alice : Hey Bob, Hello to Everyone!
+Bob : Hey Alice, Hello to Everyone!
+Alice has left the chat
+Alice is not in chat!
+Bob has left the chat
+```
