@@ -18,9 +18,9 @@
 
 ### 🚀 Why Use Events?
 
-- 🧹 **Cleaner Asynchronous Programming** – Helps manage async workflows without falling into deeply nested callback hell.
-- ⚡ **Built for Real-Time Applications** – Heavily used in chat apps, live notifications, webhooks, and data streams.
-- 🛠️ **Core to Node.js Internals** – Built-in modules such as `fs`, `http`, and `stream` rely on events internally (e.g., incoming HTTP requests, file stream chunks, stream completion).
+* 🧹 **Cleaner Asynchronous Programming** – Helps manage async workflows without falling into deeply nested callback hell.
+* ⚡ **Built for Real-Time Applications** – Heavily used in chat apps, live notifications, webhooks, and data streams.
+* 🛠️ **Core to Node.js Internals** – Built-in modules such as `fs`, `http`, and `stream` rely on events internally (e.g., incoming HTTP requests, file stream chunks, stream completion).
 
 ---
 
@@ -67,7 +67,7 @@ eventEmitter.removeListener("test", myListener);
 eventEmitter.emit("test"); // Does not run (listener removed)
 
 // Inspecting listeners
-console.log(eventEmitter.listeners("greet")); // Array of listener functions
+console.log(eventEmitter.listeners("greet"));     // Array of listener functions
 console.log(eventEmitter.listenerCount("greet")); // 2
 
 eventEmitter.emit("greet", "Siddhesh");
@@ -75,14 +75,14 @@ eventEmitter.emit("greet", "Siddhesh");
 
 #### 🧰 Key `EventEmitter` Methods
 
-| Method                                  | Purpose                                                                       |
-| --------------------------------------- | ----------------------------------------------------------------------------- |
-| **`emitter.on(event, fn)`**             | Registers a listener that runs every time the event is emitted                |
-| **`emitter.once(event, fn)`**           | Registers a one-time listener that is automatically removed after firing once |
-| **`emitter.emit(event, ...args)`**      | Triggers the event and passes arguments to all registered listeners           |
-| **`emitter.removeListener(event, fn)`** | Detaches a specific named listener from an event                              |
-| **`emitter.listeners(event)`**          | Returns an array of all listener functions attached to the event              |
-| **`emitter.listenerCount(event)`**      | Returns the number of listeners registered for the event                      |
+| Method | Purpose |
+| --- | --- |
+| **`emitter.on(event, fn)`** | Registers a listener that runs every time the event is emitted |
+| **`emitter.once(event, fn)`** | Registers a one-time listener that is automatically removed after firing once |
+| **`emitter.emit(event, ...args)`** | Triggers the event and passes arguments to all registered listeners |
+| **`emitter.removeListener(event, fn)`** | Detaches a specific named listener from an event |
+| **`emitter.listeners(event)`** | Returns an array of all listener functions attached to the event |
+| **`emitter.listenerCount(event)`** | Returns the number of listeners registered for the event |
 
 ---
 
@@ -235,20 +235,98 @@ Bob has left the chat
 
 ### 🔗 Useful Resources & Tools
 
-- 🔢 **[Binary / 64-Bit Converter (Penjee)](https://calc.penjee.com/)** – Visual tool for converting between binary, decimal, and floating-point representations.
-- 🔤 **[Unicode Character Reference (Compart — `U+3164`)](https://www.compart.com/en/unicode/U+3164)** – Inspect Unicode code points, character encodings, and invisible characters.
+* 🔢 **[Binary / 64-Bit Converter (Penjee)](https://calc.penjee.com/)** – Visual tool for converting between binary, decimal, and floating-point representations.
+* 🔤 **[Unicode Character Reference (Compart — `U+3164`)](https://www.compart.com/en/unicode/U+3164)** – Inspect Unicode code points, character encodings, and invisible characters.
 
 ### ❓ What Are Buffers in Node.js?
 
-- 💾 **Temporary Storage for Binary Data** – A `Buffer` is a fixed-size chunk of raw memory allocated to hold binary data.
-- ⚙️ **Bridging JS and Low-Level Binary Data** – JavaScript does not natively support direct low-level binary memory manipulation like C/C++, so Buffers allow Node.js to handle raw bytes efficiently.
-- 📦 **Built for I/O Pipelines** – Most commonly used when dealing with file streams, network sockets, and binary protocols.
+* 💾 **Temporary Storage for Binary Data** – A `Buffer` is a fixed-size chunk of raw memory allocated to hold binary data.
+* ⚙️ **Bridging JS and Low-Level Binary Data** – JavaScript does not natively support direct low-level binary memory manipulation like C/C++, so Buffers allow Node.js to handle raw bytes efficiently.
+* 📦 **Built for I/O Pipelines** – Most commonly used when dealing with file streams, network sockets, and binary protocols.
 
 ### 🚀 Why Do We Need Buffers?
 
-- 🧵 **String Encoding Overhead** – JavaScript strings are **UTF-16 encoded**, making direct raw binary data handling inefficient and error-prone.
-- 🧠 **Stored Outside V8's Heap** – Buffers allocate raw binary memory **outside the V8 garbage-collected heap**, enabling faster I/O and handling of large payloads without bloating the JS heap.
-- 🛠️ **Essential Across Core Node.js APIs**:
-- 📂 **File System (`fs` module)** – Reading and writing binary files (images, PDFs, videos).
-- 🌐 **Networking** – Working with raw packets over **TCP, UDP, and WebSockets**.
-- 🌊 **Streams** – Processing large data sources incrementally in small **chunks**.
+* 🧵 **String Encoding Overhead** – JavaScript strings are **UTF-16 encoded**, making direct raw binary data handling inefficient and error-prone.
+* 🧠 **Stored Outside V8's Heap** – Buffers allocate raw binary memory **outside the V8 garbage-collected heap**, enabling faster I/O and handling of large payloads without bloating the JS heap.
+* 🛠️ **Essential Across Core Node.js APIs**:
+* 📂 **File System (`fs` module)** – Reading and writing binary files (images, PDFs, videos).
+* 🌐 **Networking** – Working with raw packets over **TCP, UDP, and WebSockets**.
+* 🌊 **Streams** – Processing large data sources incrementally in small **chunks**.
+
+
+
+---
+
+## 💻 Working with Buffers in Node.js Using Practical Code Examples
+
+Import `Buffer` from the built-in `buffer` module *(also available globally in Node.js)*:
+
+```javascript
+const { Buffer } = require("buffer");
+```
+
+### 1️⃣ Creating & Allocating Buffers
+
+```javascript
+// Safe zero-filled allocation (4 bytes)
+const buf = Buffer.alloc(4);
+console.log(buf); // <Buffer 00>
+
+// Creating a buffer from a string
+const bufFromStr = Buffer.from("Hello Chai");
+console.log(bufFromStr);            // <Buffer 20 43 48 61 65 68 69 6c 6f>
+console.log(bufFromStr.toString()); // "Hello Chai"
+
+// Uninitialized (faster, may contain leftover old memory data)
+const bufTwo = Buffer.allocUnsafe(10);
+console.log(bufTwo); // <Buffer (random ... bytes) uninitialized>
+```
+
+### 2️⃣ Writing to a Buffer & Slicing Strings (`toString`)
+
+```javascript
+// Writing data into an allocated buffer
+const buf = Buffer.alloc(10);
+buf.write("Hello");
+console.log(buf.toString()); // "Hello"
+
+// Reading a specific byte range with encoding
+const bufText = Buffer.from("Chai Aur Code");
+console.log(bufText.toString());              // "Chai Aur Code"
+console.log(bufText.toString("utf-8", 0, 4)); // "Chai"
+```
+
+### 3️⃣ Mutating Individual Bytes Directly
+
+```javascript
+const buf = Buffer.from("Chai");
+console.log(buf);            // <Buffer 43 61 68 69>
+
+buf[0] = 0x4a;               // Replace 'C' (0x43) with 'J' (0x4a)
+console.log(buf);            // <Buffer 4a 61 68 69>
+console.log(buf.toString()); // "Jhai"
+```
+
+### 4️⃣ Concatenating Multiple Buffers (`Buffer.concat`)
+
+```javascript
+const buf1 = Buffer.from("Chai Aur");
+const buf2 = Buffer.from("Code");
+
+const merged = Buffer.concat([buf1, buf2]);
+console.log(merged.toString()); // "Chai AurCode"
+console.log(merged.length);     // 12 (total bytes)
+```
+
+### 🧰 Quick Reference: Common `Buffer` Methods
+
+| Method | Description |
+| --- | --- |
+| **`Buffer.alloc(size)`** | Allocates a safe, zero-filled buffer of `size` bytes |
+| **`Buffer.allocUnsafe(size)`** | Allocates uninitialized memory (faster, overwrite before reading) |
+| **`Buffer.from(data)`** | Creates a new buffer containing a string, array, or buffer |
+| **`buf.write(str)`** | Writes a string into an existing buffer |
+| **`buf.toString(enc, start, end)`** | Decodes buffer bytes back into a string |
+| **`Buffer.concat(list)`** | Merges an array of buffers into a single buffer |
+| **`buf.length`** | Returns the byte length of the buffer |
+
