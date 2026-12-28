@@ -1,6 +1,6 @@
 # ⚡ Section 03: Understanding Events and Buffers in Node.js — Building Reactive Apps
 
-> Structured notes on **Node.js Events**, the `EventEmitter` class, and why event-driven architecture powers reactive backend applications.
+> Structured notes on **Node.js Events**, the `EventEmitter` class, and **Buffers** for handling raw binary data in reactive backend applications.
 
 ---
 
@@ -228,3 +228,27 @@ Alice has left the chat
 Alice is not in chat!
 Bob has left the chat
 ```
+
+---
+
+## 🧱 Introduction to Buffers in Node.js: What & Why
+
+### 🔗 Useful Resources & Tools
+
+- 🔢 **[Binary / 64-Bit Converter (Penjee)](https://calc.penjee.com/)** – Visual tool for converting between binary, decimal, and floating-point representations.
+- 🔤 **[Unicode Character Reference (Compart — `U+3164`)](https://www.compart.com/en/unicode/U+3164)** – Inspect Unicode code points, character encodings, and invisible characters.
+
+### ❓ What Are Buffers in Node.js?
+
+- 💾 **Temporary Storage for Binary Data** – A `Buffer` is a fixed-size chunk of raw memory allocated to hold binary data.
+- ⚙️ **Bridging JS and Low-Level Binary Data** – JavaScript does not natively support direct low-level binary memory manipulation like C/C++, so Buffers allow Node.js to handle raw bytes efficiently.
+- 📦 **Built for I/O Pipelines** – Most commonly used when dealing with file streams, network sockets, and binary protocols.
+
+### 🚀 Why Do We Need Buffers?
+
+- 🧵 **String Encoding Overhead** – JavaScript strings are **UTF-16 encoded**, making direct raw binary data handling inefficient and error-prone.
+- 🧠 **Stored Outside V8's Heap** – Buffers allocate raw binary memory **outside the V8 garbage-collected heap**, enabling faster I/O and handling of large payloads without bloating the JS heap.
+- 🛠️ **Essential Across Core Node.js APIs**:
+- 📂 **File System (`fs` module)** – Reading and writing binary files (images, PDFs, videos).
+- 🌐 **Networking** – Working with raw packets over **TCP, UDP, and WebSockets**.
+- 🌊 **Streams** – Processing large data sources incrementally in small **chunks**.
