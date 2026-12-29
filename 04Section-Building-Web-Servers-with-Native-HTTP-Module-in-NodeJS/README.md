@@ -1,6 +1,6 @@
 # 🌐 Section 04: Building Web Servers with Native HTTP Module in Node.js
 
-> Structured notes on the **HTTP Protocol**, client–server communication, HTTP methods, status codes, and how Node.js handles incoming web requests natively.
+> Structured notes on the **HTTP Protocol**, client–server communication, HTTP methods, status codes, and building web servers natively in Node.js.
 
 ---
 
@@ -34,14 +34,14 @@
 
 ### 🔑 Key Steps in Server-Side Processing
 
-| Stage | Purpose |
-| --- | --- |
-| **1. Client Request** | Sends an HTTP request (method, URL/path, headers, optional body) to the server |
-| **2. Authentication** | Verifies the identity of the client (e.g., JWT, session cookie, API key) |
-| **3. Authorization** | Checks permissions/roles to confirm the client can access the requested resource |
-| **4. Validation** | Ensures incoming payloads, query params, and headers meet expected rules |
+| Stage                        | Purpose                                                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **1. Client Request**        | Sends an HTTP request (method, URL/path, headers, optional body) to the server                             |
+| **2. Authentication**        | Verifies the identity of the client (e.g., JWT, session cookie, API key)                                   |
+| **3. Authorization**         | Checks permissions/roles to confirm the client can access the requested resource                           |
+| **4. Validation**            | Ensures incoming payloads, query params, and headers meet expected rules                                   |
 | **5. Processing & DB Query** | Executes business logic and reads/writes data in a database (**PostgreSQL**, **MongoDB**, **MySQL**, etc.) |
-| **6. HTTP Response** | Sends the result back to the client with a status code, headers, and response body |
+| **6. HTTP Response**         | Sends the result back to the client with a status code, headers, and response body                         |
 
 ---
 
@@ -63,13 +63,13 @@
 
 HTTP methods tell the server **what action** the client wants to perform on a resource:
 
-| Method | Purpose | Real-World Examples |
-| --- | --- | --- |
-| **`GET`** | Retrieve/fetch data from the server | See all tweets, watch a video, read comments |
-| **`POST`** | Send new data to the server to create a resource | Create a tweet, upload a video, post a comment |
-| **`PUT`** | Replace an entire existing resource | Overwrite a user profile with updated fields |
-| **`PATCH`** | Partially update existing data | Edit a tweet's text, change a username |
-| **`DELETE`** | Remove data from the server | Delete a tweet, remove a comment |
+| Method       | Purpose                                          | Real-World Examples                            |
+| ------------ | ------------------------------------------------ | ---------------------------------------------- |
+| **`GET`**    | Retrieve/fetch data from the server              | See all tweets, watch a video, read comments   |
+| **`POST`**   | Send new data to the server to create a resource | Create a tweet, upload a video, post a comment |
+| **`PUT`**    | Replace an entire existing resource              | Overwrite a user profile with updated fields   |
+| **`PATCH`**  | Partially update existing data                   | Edit a tweet's text, change a username         |
+| **`DELETE`** | Remove data from the server                      | Delete a tweet, remove a comment               |
 
 ### 🏷️ HTTP Status Codes
 
@@ -77,22 +77,75 @@ Status codes indicate **what kind of response** the server returned (success, re
 
 #### 📂 Status Code Categories
 
-| Range | Category | Meaning |
-| --- | --- | --- |
-| **`1XX`** | **Informational** | Request received; continuing process |
-| **`2XX`** | **Successful** | Request was successfully received, understood, and accepted |
-| **`3XX`** | **Redirection** | Further action needs to be taken to complete the request |
-| **`4XX`** | **Client Error** | Request contains bad syntax or cannot be fulfilled by the server |
-| **`5XX`** | **Server Error** | Server failed to fulfill an apparently valid request |
+| Range     | Category          | Meaning                                                          |
+| --------- | ----------------- | ---------------------------------------------------------------- |
+| **`1XX`** | **Informational** | Request received; continuing process                             |
+| **`2XX`** | **Successful**    | Request was successfully received, understood, and accepted      |
+| **`3XX`** | **Redirection**   | Further action needs to be taken to complete the request         |
+| **`4XX`** | **Client Error**  | Request contains bad syntax or cannot be fulfilled by the server |
+| **`5XX`** | **Server Error**  | Server failed to fulfill an apparently valid request             |
 
 #### ⭐ Most Common Status Codes
 
-| Code | Name | When It's Used |
-| --- | --- | --- |
-| **`200`** | **OK** | Request succeeded (e.g., data fetched successfully) |
-| **`201`** | **Created** | Request succeeded and a new resource was created (e.g., after `POST`) |
-| **`301`** | **Moved Permanently (Redirect)** | Resource has permanently moved to a new URL |
-| **`400`** | **Bad Request** | Client sent invalid or malformed data |
-| **`404`** | **Not Found** | Requested resource or route does not exist |
-| **`500`** | **Internal Server Error** | Something went wrong on the server side |
+| Code      | Name                             | When It's Used                                                        |
+| --------- | -------------------------------- | --------------------------------------------------------------------- |
+| **`200`** | **OK**                           | Request succeeded (e.g., data fetched successfully)                   |
+| **`201`** | **Created**                      | Request succeeded and a new resource was created (e.g., after `POST`) |
+| **`301`** | **Moved Permanently (Redirect)** | Resource has permanently moved to a new URL                           |
+| **`400`** | **Bad Request**                  | Client sent invalid or malformed data                                 |
+| **`404`** | **Not Found**                    | Requested resource or route does not exist                            |
+| **`500`** | **Internal Server Error**        | Something went wrong on the server side                               |
 
+---
+
+## 🛠️ Creating a Basic HTTP Server with Core Node.js Modules
+
+Node.js provides a built-in **`http`** module that lets you create web servers natively without installing any external packages.
+
+### 💻 Code Example (`index.js`)
+
+```javascript
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+  console.log(`Incoming Request`);
+
+  res.writeHead(200);
+  res.end(`Thanks for visiting my server :)`);
+});
+
+server.listen(8000, () => {
+  console.log(`HTTP server is up and running on port 8000`);
+});
+```
+
+### 🔍 How It Works
+
+| Part                                       | Purpose                                                                             |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- |
+| **`require("http")`**                      | Imports Node.js's built-in HTTP module                                              |
+| **`http.createServer((req, res) => ...)`** | Creates an HTTP server and registers a callback that runs on every incoming request |
+| **`req` (Request)**                        | Contains incoming request details (method, URL, headers, body stream)               |
+| **`res` (Response)**                       | Used to construct and send the response back to the client                          |
+| **`res.writeHead(200)`**                   | Sets the HTTP status code (`200 OK`) and optional response headers                  |
+| **`res.end(...)`**                         | Sends the final response body and closes the response stream                        |
+| **`server.listen(8000, cb)`**              | Starts the server listening for incoming connections on port `8000`                 |
+
+### ▶️ Running & Testing the Server
+
+1. Start the server in your terminal:
+
+```bash
+node index.js
+```
+
+**Terminal Output:**
+
+```text
+HTTP server is up and running on port 8000
+```
+
+2. Open **`http://localhost:8000`** in your browser (or send a `GET` request via Postman / `curl`).
+
+- **Browser Output:** `Thanks for visiting my server :)`
+- **Terminal Log:** `Incoming Request`
