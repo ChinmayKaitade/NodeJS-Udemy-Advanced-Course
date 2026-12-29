@@ -1,6 +1,6 @@
 # 🌐 Section 04: Building Web Servers with Native HTTP Module in Node.js
 
-> Structured notes on the **HTTP Protocol**, client–server communication, and how Node.js handles incoming web requests natively.
+> Structured notes on the **HTTP Protocol**, client–server communication, HTTP methods, status codes, and how Node.js handles incoming web requests natively.
 
 ---
 
@@ -30,16 +30,69 @@
         │
         ▼
 💻 Client (Receives Response)
-
 ```
 
 ### 🔑 Key Steps in Server-Side Processing
 
-| Stage                        | Purpose                                                                                                    |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **1. Client Request**        | Sends an HTTP request (method, URL/path, headers, optional body) to the server                             |
-| **2. Authentication**        | Verifies the identity of the client (e.g., JWT, session cookie, API key)                                   |
-| **3. Authorization**         | Checks permissions/roles to confirm the client can access the requested resource                           |
-| **4. Validation**            | Ensures incoming payloads, query params, and headers meet expected rules                                   |
+| Stage | Purpose |
+| --- | --- |
+| **1. Client Request** | Sends an HTTP request (method, URL/path, headers, optional body) to the server |
+| **2. Authentication** | Verifies the identity of the client (e.g., JWT, session cookie, API key) |
+| **3. Authorization** | Checks permissions/roles to confirm the client can access the requested resource |
+| **4. Validation** | Ensures incoming payloads, query params, and headers meet expected rules |
 | **5. Processing & DB Query** | Executes business logic and reads/writes data in a database (**PostgreSQL**, **MongoDB**, **MySQL**, etc.) |
-| **6. HTTP Response**         | Sends the result back to the client with a status code, headers, and response body                         |
+| **6. HTTP Response** | Sends the result back to the client with a status code, headers, and response body |
+
+---
+
+## 🚦 HTTP Methods and Status Codes Explained for Backend Developers
+
+### ⏱️ The Response Cycle
+
+```text
+💻 Client ──── Request (e.g., takes 5 sec) ────► 🟢 Server
+💻 Client ◄────────── Response Sent Back ─────── 🟢 Server
+               (Connection Closed)
+```
+
+1. The **client** opens a connection and sends a request using an **HTTP method**.
+2. The **server** processes the request and sends back a response along with a **status code**.
+3. The **client** receives the response and the connection is closed.
+
+### 🛠️ Common HTTP Methods
+
+HTTP methods tell the server **what action** the client wants to perform on a resource:
+
+| Method | Purpose | Real-World Examples |
+| --- | --- | --- |
+| **`GET`** | Retrieve/fetch data from the server | See all tweets, watch a video, read comments |
+| **`POST`** | Send new data to the server to create a resource | Create a tweet, upload a video, post a comment |
+| **`PUT`** | Replace an entire existing resource | Overwrite a user profile with updated fields |
+| **`PATCH`** | Partially update existing data | Edit a tweet's text, change a username |
+| **`DELETE`** | Remove data from the server | Delete a tweet, remove a comment |
+
+### 🏷️ HTTP Status Codes
+
+Status codes indicate **what kind of response** the server returned (success, redirect, or error).
+
+#### 📂 Status Code Categories
+
+| Range | Category | Meaning |
+| --- | --- | --- |
+| **`1XX`** | **Informational** | Request received; continuing process |
+| **`2XX`** | **Successful** | Request was successfully received, understood, and accepted |
+| **`3XX`** | **Redirection** | Further action needs to be taken to complete the request |
+| **`4XX`** | **Client Error** | Request contains bad syntax or cannot be fulfilled by the server |
+| **`5XX`** | **Server Error** | Server failed to fulfill an apparently valid request |
+
+#### ⭐ Most Common Status Codes
+
+| Code | Name | When It's Used |
+| --- | --- | --- |
+| **`200`** | **OK** | Request succeeded (e.g., data fetched successfully) |
+| **`201`** | **Created** | Request succeeded and a new resource was created (e.g., after `POST`) |
+| **`301`** | **Moved Permanently (Redirect)** | Resource has permanently moved to a new URL |
+| **`400`** | **Bad Request** | Client sent invalid or malformed data |
+| **`404`** | **Not Found** | Requested resource or route does not exist |
+| **`500`** | **Internal Server Error** | Something went wrong on the server side |
+
